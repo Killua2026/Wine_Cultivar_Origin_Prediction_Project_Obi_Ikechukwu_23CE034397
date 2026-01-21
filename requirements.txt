@@ -1,5 +1,6 @@
 flask
 numpy
+matplotlib
 scikit-learn
 pandas
 joblib

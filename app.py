@@ -5,7 +5,7 @@ import os
 
 app = Flask(__name__)
 
-# Load the trained model pipeline
+# Load Model
 base_dir = os.path.abspath(os.path.dirname(__file__))
 model_path = os.path.join(base_dir, 'model', 'wine_cultivar_model.pkl')
 model = joblib.load(model_path)
@@ -17,7 +17,7 @@ def home():
 @app.route('/predict', methods=['POST'])
 def predict():
     try:
-        # Get data from form in exact order of training
+        # Get data in exact order: alcohol, malic_acid, magnesium, flavanoids, color_intensity, proline
         features = [
             float(request.form['alcohol']),
             float(request.form['malic_acid']),
@@ -27,23 +27,14 @@ def predict():
             float(request.form['proline'])
         ]
 
-        # Convert to numpy array
         final_features = [np.array(features)]
-        
-        # Predict
         prediction = model.predict(final_features)
         
-        # Map the numeric result (0, 1, 2) to readable names
-        # Based on Sklearn documentation for Wine Dataset
-        cultivar_map = {
-            0: "Class 0 (Barolo)",
-            1: "Class 1 (Grignolino)",
-            2: "Class 2 (Barbera)"
-        }
+        # Map 0,1,2 to Class Names
+        cultivar_map = {0: "Cultivar 1", 1: "Cultivar 2", 2: "Cultivar 3"}
+        result = cultivar_map.get(prediction[0], "Unknown")
         
-        result_name = cultivar_map.get(prediction[0], "Unknown")
-        
-        return render_template('index.html', prediction_text=f"Predicted Origin: {result_name}")
+        return render_template('index.html', prediction_text=f"Predicted Origin: {result}")
 
     except Exception as e:
         return render_template('index.html', prediction_text=f"Error: {str(e)}")

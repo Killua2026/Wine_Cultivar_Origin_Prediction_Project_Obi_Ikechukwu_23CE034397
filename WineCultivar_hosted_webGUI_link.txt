@@ -1,0 +1,6 @@
+Name: Obi Ikechukwu Joseph
+Matric Number: 23CE034397
+Machine Learning Algorithm Used: Logistic Regression
+Model persistence method used: Joblib (Pipeline with StandardScaler)
+Live URL: https://wine-cultivar-origin-prediction-project.onrender.com
+GitHub repository link: https://github.com/Killua2026/Wine_Cultivar_Origin_Prediction_Project_Obi_Ikechukwu_23CE034397
